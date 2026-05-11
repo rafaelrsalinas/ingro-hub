@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B6088">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hub INGRO">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Hub INGRO</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root {
+      --ingro-azul: #1B6088;
+      --ingro-azul-oscuro: #144A6B;
+      --ingro-azul-claro: #E6EEF4;
+      --texto: #1A2733;
+      --texto-suave: #5A6B7A;
+      --borde: #D4DCE3;
+      --blanco: #FFFFFF;
+      --sombra: 0 6px 18px rgba(20, 74, 107, 0.12);
+      --sombra-fuerte: 0 10px 28px rgba(20, 74, 107, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(27, 96, 136, 0.10), transparent 60%),
+        linear-gradient(180deg, #F5F8FB 0%, #EEF3F7 100%);
+      color: var(--texto);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 28px 32px 20px;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background: var(--ingro-azul);
+      color: var(--blanco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-size: 20px;
+      box-shadow: var(--sombra);
+      flex: 0 0 auto;
+    }
+
+    .titulo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .titulo .h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ingro-azul-oscuro);
+      letter-spacing: -0.3px;
+    }
+    .titulo .sub {
+      font-size: 15px;
+      color: var(--texto-suave);
+      margin-top: 4px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 24px 24px;
+    }
+
+    .grid {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 800px) and (orientation: landscape) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 28px 28px;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--texto);
+      min-height: 132px;
+      box-shadow: var(--sombra);
+      transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    @media (min-width: 800px) and (orientation: landscape) {
+      .card { flex-direction: column; text-align: center; gap: 18px; min-height: 240px; padding: 28px 22px; }
+    }
+
+    .card:active {
+      transform: scale(0.985);
+      box-shadow: var(--sombra-fuerte);
+      border-color: var(--ingro-azul);
+    }
+    .card:focus-visible {
+      outline: 3px solid var(--ingro-azul);
+      outline-offset: 3px;
+    }
+
+    .icono {
+      flex: 0 0 auto;
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      background: var(--ingro-azul-claro);
+      color: var(--ingro-azul);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icono svg { width: 44px; height: 44px; }
+
+    .card-texto { display: flex; flex-direction: column; gap: 4px; }
+    .card-titulo { font-size: 22px; font-weight: 700; color: var(--ingro-azul-oscuro); }
+    .card-desc   { font-size: 15px; color: var(--texto-suave); line-height: 1.35; }
+
+    footer {
+      padding: 14px 24px calc(20px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 12px;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 20px 20px 12px; gap: 14px; }
+      .logo  { width: 60px; height: 60px; font-size: 17px; border-radius: 12px; }
+      .titulo .h1 { font-size: 24px; }
+      .titulo .sub { font-size: 14px; }
+      .card { padding: 20px 22px; min-height: 110px; }
+      .icono { width: 64px; height: 64px; }
+      .icono svg { width: 36px; height: 36px; }
+      .card-titulo { font-size: 19px; }
+      .card-desc { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">INGRO</div>
+    <div class="titulo">
+      <span class="h1">Hub INGRO</span>
+      <span class="sub">Accesos rapidos &middot; tablet de planta</span>
+    </div>
+  </header>
+
+  <main>
+    <nav class="grid" aria-label="Accesos directos">
+
+      <a class="card"
+         href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUOTdFSTFFWlhLNDBJTlJTQkQzV01PVUVSOC4u"
+         target="_blank" rel="noopener">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="card-texto">
+          <span class="card-titulo">Control de Calidad</span>
+          <span class="card-desc">Formulario de inspeccion (Microsoft Forms)</span>
+        </div>
+      </a>
+
+      <a class="card"
+         href="https://rafaelrsalinas.github.io/auditoria-5s-almafrut/"
+         target="_blank" rel="noopener">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <path d="M8 8h8"/>
+            <path d="M8 12h8"/>
+            <path d="M8 16h5"/>
+            <path d="M16.5 15.5l1.5 1.5 2.5-3"/>
+          </svg>
+        </div>
+        <div class="card-texto">
+          <span class="card-titulo">Auditoria 5S</span>
+          <span class="card-desc">Auditoria oficial trimestral por zona</span>
+        </div>
+      </a>
+
+      <a class="card"
+         href="https://rafaelrsalinas.github.io/autoauditoria-5s-almafrut/"
+         target="_blank" rel="noopener">
+        <div class="icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/>
+            <rect x="5" y="6" width="14" height="15" rx="2"/>
+            <path d="M9 12l2 2 4-4"/>
+            <path d="M9 17h6"/>
+          </svg>
+        </div>
+        <div class="card-texto">
+          <span class="card-titulo">Autoauditoria 5S</span>
+          <span class="card-desc">Revision mensual del responsable de zona</span>
+        </div>
+      </a>
+
+    </nav>
+  </main>
+
+  <footer>Grupo Almafrut &middot; INGRO</footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      // Sin service worker por ahora — la app es solo enlaces. Se puede anadir mas adelante.
+    }
+  </script>
+</body>
+</html>
