@@ -3,8 +3,8 @@
 Pequena app HTML estatica que sirve de pantalla de inicio para la tablet de planta de INGRO. Tres botones grandes que abren:
 
 1. **Control de Calidad** — formulario Microsoft Forms
-2. **Auditoria 5S** — `https://rafaelrsalinas.github.io/auditoria-5s-almafrut/`
-3. **Autoauditoria 5S** — `https://rafaelrsalinas.github.io/autoauditoria-5s-almafrut/`
+2. **Auditoria 5S** — `https://almafrut.github.io/auditoria-5s-almafrut/`
+3. **Autoauditoria 5S** — `https://almafrut.github.io/autoauditoria-5s-almafrut/`
 
 No tiene backend, no envia datos, no requiere login. Solo enlaces.
 
@@ -18,14 +18,14 @@ No tiene backend, no envia datos, no requiere login. Solo enlaces.
 
 ## Publicar en GitHub Pages
 
-1. Crear un repo publico nuevo en GitHub con nombre `ingro-hub` (cuenta `rafaelrsalinas`).
+1. Crear un repo publico nuevo en GitHub con nombre `ingro-hub` (cuenta `almafrut`).
 2. Subir los 3 archivos al `main` del repo:
    - `index.html`
    - `manifest.webmanifest`
    - `icon.svg`
 3. En el repo: `Settings` → `Pages` → `Source: Deploy from a branch` → `Branch: main` → `/ (root)` → `Save`.
 4. Esperar 1-2 minutos. La URL sera:
-   `https://rafaelrsalinas.github.io/ingro-hub/`
+   `https://almafrut.github.io/ingro-hub/`
 
 Comandos por consola (desde esta carpeta `proyectos/05-ingro/app-tablet-hub/`) en caso de hacerlo manual:
 
@@ -34,14 +34,14 @@ git init
 git add index.html manifest.webmanifest icon.svg
 git commit -m "Hub INGRO — version inicial"
 git branch -M main
-git remote add origin https://github.com/rafaelrsalinas/ingro-hub.git
+git remote add origin https://github.com/almafrut/ingro-hub.git
 git push -u origin main
 ```
 
 ## Anadir al escritorio en la tablet Android
 
 1. Abrir Chrome en la tablet.
-2. Ir a `https://rafaelrsalinas.github.io/ingro-hub/`.
+2. Ir a `https://almafrut.github.io/ingro-hub/`.
 3. Menu (los tres puntos arriba a la derecha) → **"Instalar app"** o **"Anadir a pantalla de inicio"**.
 4. Confirmar el nombre (`Hub INGRO`) y aceptar.
 5. Aparece como icono en el escritorio. Al pulsarlo se abre a pantalla completa, sin barra de URL — como una app nativa.
